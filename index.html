@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuesioner Jabatan & Beban Kerja</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formulir HR yang tenang, rapi, seperti lembar kerja resmi yang dipakai sungguhan
+   IDEA: buku kuesioner bernomor — tiap bagian seperti halaman formulir cetak dengan kolom isian
+   PICTURE: formulirnya sendiri + panel hasil hidup (poin & grade, kebutuhan pegawai) besar di samping
+   COLOUR+TYPE: ground pink pucat #ffe3dc, tinta #1a1817, teal #0d7680, claret #990f3d; Libre Franklin
+   LAYOUT: judul ringkas, tab bagian lengket, satu kolom isian + panel hasil kanan, menumpuk di HP */
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--card:light-dark(#fff8f5,#271e1a);--ink:light-dark(#1a1817,#f3e9e4);--mute:light-dark(#6b5f5a,#b3a49c);--line:light-dark(#e8c9bf,#45362f);--teal:light-dark(#0d7680,#4fb3bb);--clar:light-dark(#990f3d,#e46a8f);--field:light-dark(#ffffff,#1f1815)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}h2{font-size:clamp(26px,3.4vw,36px);font-weight:800}h3{font-size:19px;font-weight:700}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding-bottom:18px}.top h1{font-size:clamp(32px,5vw,50px);font-weight:800;max-width:17ch}
+.top .meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;color:var(--mute);font-size:15px}
+.top .meta b{color:var(--ink);font-weight:600}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .in{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px);overflow-x:auto}
+nav.tabs a{flex:none;display:flex;align-items:center;gap:8px;min-height:52px;padding:0 14px;color:var(--mute);text-decoration:none;font-weight:600;border-bottom:3px solid transparent}
+nav.tabs a .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid currentColor;font-size:13px}
+nav.tabs a[aria-current=page]{color:var(--teal);border-color:var(--teal)}
+nav.tabs a .ok{color:var(--teal);font-size:13px}
+#status{max-width:1240px;margin:0 auto;padding:10px max(5vw,16px) 0;font-size:14px;color:var(--mute);min-height:30px}
+</style>
+<header class="band top"><div class="wrap">
+  <h1>Kuesioner Analisa Jabatan, Evaluasi Jabatan &amp; Beban Kerja</h1>
+  <div class="meta"><span><b>3 bagian</b> · isi sesuai jabatan Anda saat ini</span><span><b>± 25 menit</b> waktu pengisian</span><span>Draf tersimpan otomatis di perangkat ini</span><span>Jawaban terkirim langsung ke tim HR</span></div>
+</div></header>
+<nav class="tabs" aria-label="Bagian kuesioner"><div class="in">
+  <a href="#analisa-jabatan" data-v="aj"><span class="n">1</span>Analisa Jabatan <span class="ok" id="ok-aj"></span></a>
+  <a href="#evaluasi-jabatan" data-v="ej"><span class="n">2</span>Evaluasi Jabatan <span class="ok" id="ok-ej"></span></a>
+  <a href="#beban-kerja" data-v="abk"><span class="n">3</span>Analisa Beban Kerja <span class="ok" id="ok-abk"></span></a>
+</div></nav>
+<div id="status" role="status" aria-live="polite"></div>
+
+<style>
+main section{display:none}main section.on{display:block}
+.intro{color:var(--mute);max-width:70ch;margin:10px 0 22px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:28px;align-items:start}
+@media(max-width:920px){.split{grid-template-columns:minmax(0,1fr)}}
+fieldset{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:20px clamp(14px,2.4vw,26px) 22px;margin:0 0 18px}
+legend{font-weight:800;font-size:19px;padding:0 8px;margin-left:-8px}
+legend small{display:block;font-weight:400;font-size:14px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px 18px}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:600}
+label.f.full{grid-column:1/-1}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:7px;padding:10px 12px;min-height:44px;width:100%}
+textarea{min-height:84px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.hint{font-weight:400;color:var(--mute);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--field);border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer;font-size:15px}
+.chips input{width:18px;height:18px;min-height:0;accent-color:var(--teal)}
+.chips label:has(input:checked){border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:var(--field);color:var(--ink);cursor:pointer}
+button.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+button.ghost{background:transparent}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+.rep .row{display:grid;gap:10px;grid-template-columns:var(--cols) 44px;align-items:end;padding:12px 0;border-top:1px dashed var(--line)}
+.rep .row:first-child{border-top:0}
+.rep .row label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--mute)}
+.rep .row .del{padding:0;width:44px;color:var(--clar)}
+.rep .calc{font-size:13px;color:var(--mute);grid-column:1/-1;margin-top:-2px}
+.rep .calc b{color:var(--ink)}
+@media(max-width:720px){.rep .row{grid-template-columns:minmax(0,1fr) 44px}.rep .row>label{grid-column:1}.rep .row .del{grid-column:2;grid-row:1}}
+.side{position:sticky;top:70px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px}
+@media(max-width:920px){.side{position:static}}
+.big{font-size:clamp(44px,6vw,64px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.side .lbl{font-size:14px;color:var(--mute);margin-top:4px}
+.side hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:2px 8px;font-size:13px;margin:8px 0}
+.bar i{grid-column:1/-1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i b{display:block;height:100%;background:var(--teal);transition:width .4s}
+.bar span:last-of-type{text-align:right;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;padding:4px 10px;border-radius:99px;font-size:14px;font-weight:600;background:var(--teal);color:#fff;margin-top:10px}
+.tag.warn{background:var(--clar)}
+</style>
+<main class="band" style="padding-top:12px"><div class="wrap">
+
+<!-- ============ 1. ANALISA JABATAN ============ -->
+<section id="v-aj"><form id="f-aj" novalidate>
+<h2>Bagian 1 · Analisa Jabatan</h2>
+<p class="intro">Menggambarkan apa yang dikerjakan jabatan ini, untuk apa, dan syarat orang yang memegangnya. Jawab berdasarkan pekerjaan nyata sehari-hari, bukan uraian ideal.</p>
+<fieldset><legend>A. Identitas jabatan</legend><div class="grid">
+ <label class="f">Nama lengkap<input name="nama" autocomplete="name" required></label>
+ <label class="f">NIK karyawan<input name="nik"></label>
+ <label class="f">Nama jabatan<input name="jabatan" required></label>
+ <label class="f">Divisi / departemen<input name="divisi"></label>
+ <label class="f">Lokasi kerja<input name="lokasi" placeholder="Kantor pusat, pabrik, cabang…"></label>
+ <label class="f">Jabatan atasan langsung<input name="atasan"></label>
+ <label class="f">Jumlah bawahan langsung<input name="bawahan" type="number" min="0" inputmode="numeric"></label>
+ <label class="f">Lama di jabatan ini<select name="masa"><option value="">Pilih…</option><option>&lt; 1 tahun</option><option>1–3 tahun</option><option>3–5 tahun</option><option>&gt; 5 tahun</option></select></label>
+</div></fieldset>
+<fieldset><legend>B. Tujuan jabatan<small>Satu–dua kalimat: mengapa jabatan ini ada.</small></legend>
+ <label class="f full"><span class="hint">Pola: Melakukan/mengelola … agar … sesuai …</span><textarea name="tujuan" placeholder="Mengelola pengadaan barang umum agar kebutuhan operasional terpenuhi tepat waktu, mutu, dan anggaran."></textarea></label>
+</fieldset>
+<fieldset><legend>C. Tanggung jawab utama &amp; aktivitas<small>Urutkan dari yang paling penting. 3–8 baris biasanya cukup.</small></legend>
+ <div class="rep" data-rep="tj"></div>
+ <div class="actions"><button type="button" class="ghost" data-add="tj">+ Tambah tanggung jawab</button></div>
+</fieldset>
+<fieldset><legend>D. Wewenang</legend><div class="grid">
+ <label class="f full">Keputusan yang boleh diambil sendiri<textarea name="wewenang"></textarea></label>
+ <label class="f full">Keputusan yang harus disetujui atasan<textarea name="persetujuan"></textarea></label>
+ <label class="f">Batas nilai persetujuan anggaran (Rp)<input name="limit" inputmode="numeric" placeholder="Kosongkan jika tidak ada"></label>
+</div></fieldset>
+<fieldset><legend>E. Hubungan kerja</legend>
+ <div class="rep" data-rep="hk"></div>
+ <div class="actions"><button type="button" class="ghost" data-add="hk">+ Tambah pihak</button></div>
+</fieldset>
+<fieldset><legend>F. Kualifikasi jabatan<small>Syarat minimum untuk jabatan, bukan profil pemegang saat ini.</small></legend><div class="grid">
+ <label class="f">Pendidikan minimum<select name="pendidikan"><option value="">Pilih…</option><option>SMP</option><option>SMA/SMK</option><option>D3</option><option>S1/D4</option><option>S2</option></select></label>
+ <label class="f">Jurusan<input name="jurusan"></label>
+ <label class="f">Pengalaman kerja (tahun)<input name="pengalaman" type="number" min="0" inputmode="numeric"></label>
+ <label class="f">Sertifikasi / lisensi wajib<input name="sertifikasi" placeholder="K3 Umum, SIM B1, Brevet…"></label>
+ <label class="f full">Pengetahuan yang dibutuhkan<textarea name="pengetahuan"></textarea></label>
+ <label class="f full">Keterampilan teknis &amp; aplikasi<textarea name="keterampilan" placeholder="Excel lanjutan, Odoo, membaca shop drawing…"></textarea></label>
+</div>
+<p style="margin:16px 0 8px;font-weight:600;font-size:14px">Kompetensi perilaku yang paling penting (pilih maks. 5)</p>
+<div class="chips" data-max="5" id="komp"></div>
+</fieldset>
+<fieldset><legend>G. Kondisi &amp; tantangan kerja</legend><div class="grid">
+ <label class="f">Lingkungan kerja utama<select name="lingkungan"><option value="">Pilih…</option><option>Kantor</option><option>Kantor &amp; lapangan</option><option>Pabrik / gudang</option><option>Lapangan / perjalanan</option></select></label>
+ <label class="f">Frekuensi dinas luar<select name="dinas"><option value="">Pilih…</option><option>Tidak pernah</option><option>Sesekali</option><option>Rutin bulanan</option><option>Rutin mingguan</option></select></label>
+ <label class="f full">Risiko kerja &amp; APD yang dipakai<textarea name="risiko"></textarea></label>
+ <label class="f full">Alat, sistem, dan fasilitas kerja<textarea name="alat"></textarea></label>
+ <label class="f full">Tantangan terbesar jabatan ini<textarea name="tantangan"></textarea></label>
+ <label class="f full">Usulan perbaikan proses / struktur<textarea name="usulan"></textarea></label>
+</div></fieldset>
+<div class="actions"><button class="pri" type="submit">Kirim analisa jabatan</button><button type="button" class="ghost" data-copy="aj">Salin jawaban</button></div>
+</form></section>
+
+<!-- ============ 2. EVALUASI JABATAN ============ -->
+<style>
+.fac{margin-bottom:18px}.fac .w{font-size:13px;color:var(--mute);font-weight:400}
+.lv{display:grid;gap:8px;margin-top:10px}
+.lv label{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:start;padding:11px 14px;border:1px solid var(--line);background:var(--field);border-radius:8px;cursor:pointer;font-size:15px}
+.lv input{width:20px;height:20px;min-height:0;margin:2px 0 0;accent-color:var(--teal)}
+.lv label:has(input:checked){border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.lv .pt{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--mute)}td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+details{margin-top:14px;font-size:14px}summary{cursor:pointer;font-weight:600;min-height:32px}
+</style>
+<section id="v-ej"><form id="f-ej" novalidate>
+<h2>Bagian 2 · Evaluasi Jabatan</h2>
+<p class="intro">Metode poin-faktor: nilai bobot jabatan (bukan kinerja orangnya) pada 7 faktor. Diisi oleh atasan langsung atau tim HR. Poin dan grade dihitung otomatis.</p>
+<div class="split"><div>
+<fieldset><legend>A. Jabatan yang dievaluasi</legend><div class="grid">
+ <label class="f">Nama jabatan<input name="jabatan"></label>
+ <label class="f">Divisi / departemen<input name="divisi"></label>
+ <label class="f">Nama penilai<input name="nama"></label>
+ <label class="f">Jabatan penilai<input name="penilai_jab"></label>
+</div></fieldset>
+<fieldset><legend>B. Faktor penilaian<small>Pilih satu tingkat yang paling menggambarkan jabatan pada tiap faktor.</small></legend><div id="facs"></div></fieldset>
+<fieldset><legend>C. Justifikasi</legend><label class="f full">Alasan singkat pilihan tingkat (terutama faktor 1, 3, 4)<textarea name="catatan"></textarea></label></fieldset>
+<div class="actions"><button class="pri" type="submit">Kirim evaluasi jabatan</button><button type="button" class="ghost" data-copy="ej">Salin jawaban</button></div>
+</div>
+<aside class="side" aria-label="Hasil evaluasi">
+ <div class="big" id="ej-total">0</div><div class="lbl">total poin dari 1.000</div>
+ <div class="tag" id="ej-grade">Belum lengkap</div>
+ <hr><div id="ej-bars"></div>
+ <details><summary>Tabel grade</summary><table><thead><tr><th>Grade</th><th class="r">Poin</th><th>Level</th></tr></thead><tbody id="ej-gt"></tbody></table>
+ <p class="hint">Bobot dan rentang grade adalah acuan awal; sesuaikan dengan struktur gaji perusahaan.</p></details>
+</aside></div>
+</form></section>
+
+<!-- ============ 3. ANALISA BEBAN KERJA ============ -->
+<section id="v-abk"><form id="f-abk" novalidate>
+<h2>Bagian 3 · Analisa Beban Kerja</h2>
+<p class="intro">Catat setiap kegiatan rutin jabatan, seberapa sering, dan berapa menit sekali selesai. Kebutuhan pegawai dihitung dari total jam kerja setahun dibagi waktu kerja efektif (mengacu pola PermenPANRB 1/2020).</p>
+<div class="split"><div>
+<fieldset><legend>A. Identitas</legend><div class="grid">
+ <label class="f">Nama pengisi<input name="nama"></label>
+ <label class="f">Nama jabatan<input name="jabatan"></label>
+ <label class="f">Divisi / departemen<input name="divisi"></label>
+ <label class="f">Jumlah pemegang jabatan saat ini<input name="existing" type="number" min="0" value="1" inputmode="numeric"></label>
+</div></fieldset>
+<fieldset><legend>B. Uraian kegiatan<small>Waktu = rata-rata menit untuk menyelesaikan 1 satuan hasil.</small></legend>
+ <div class="rep" data-rep="keg"></div>
+ <div class="actions"><button type="button" class="ghost" data-add="keg">+ Tambah kegiatan</button></div>
+</fieldset>
+<fieldset><legend>C. Waktu kerja efektif<small>Biarkan bawaan jika mengikuti jam kerja standar.</small></legend><div class="grid">
+ <label class="f">Hari kerja per minggu<input name="hkm" type="number" min="1" max="7" value="5"></label>
+ <label class="f">Libur nasional (hari/tahun)<input name="libur" type="number" min="0" value="16"></label>
+ <label class="f">Cuti tahunan (hari)<input name="cuti" type="number" min="0" value="12"></label>
+ <label class="f">Jam kerja per hari<input name="jam" type="number" min="1" step="0.5" value="8"></label>
+ <label class="f">Istirahat per hari (jam)<input name="istirahat" type="number" min="0" step="0.25" value="1"></label>
+ <label class="f">Kelonggaran (%)<input name="longgar" type="number" min="0" max="60" value="23"><span class="hint">Waktu pribadi, koordinasi, kelelahan</span></label>
+</div></fieldset>
+<div class="actions"><button class="pri" type="submit">Kirim analisa beban kerja</button><button type="button" class="ghost" data-copy="abk">Salin jawaban</button></div>
+</div>
+<aside class="side" aria-label="Hasil beban kerja">
+ <div class="big" id="abk-fte">0,00</div><div class="lbl">kebutuhan pegawai (FTE)</div>
+ <div class="tag" id="abk-cat">Isi kegiatan</div>
+ <hr>
+ <table><tbody>
+  <tr><td>Total beban kerja</td><td class="r" id="abk-beban">0 jam</td></tr>
+  <tr><td>Waktu kerja efektif</td><td class="r" id="abk-wke">–</td></tr>
+  <tr><td>Hari kerja efektif</td><td class="r" id="abk-hke">–</td></tr>
+  <tr><td>Pegawai saat ini</td><td class="r" id="abk-ex">1</td></tr>
+  <tr><td>Indeks beban kerja</td><td class="r" id="abk-idx">–</td></tr>
+  <tr><td>Selisih (dibulatkan)</td><td class="r" id="abk-gap">–</td></tr>
+ </tbody></table>
+ <details><summary>Cara membaca indeks</summary><p class="hint">Indeks = beban ÷ (pegawai × waktu efektif). &gt; 1,00 kelebihan beban · 0,90–1,00 optimal · 0,70–0,89 cukup · 0,50–0,69 kurang · &lt; 0,50 sangat kurang.</p></details>
+</aside></div>
+</form></section>
+
+
+</div></main>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const fmt=(n,d=2)=>Number(n||0).toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const say=t=>{$('#status').textContent=t};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- data ---------- */
+const PER={Harian:'d',Mingguan:'w',Bulanan:12,Triwulan:4,Semester:2,Tahunan:1};
+const REP={
+ tj:{cols:'minmax(0,1.1fr) minmax(0,1.5fr) minmax(0,1fr)',min:3,f:[['tj','Tanggung jawab utama','text','Mengelola pengadaan barang umum'],['akt','Aktivitas pokok','textarea','Menerima PR, membandingkan 3 penawaran, membuat PO…'],['out','Hasil / indikator','text','PO terbit ≤ 3 hari kerja']]},
+ hk:{cols:'minmax(0,1fr) 150px minmax(0,1.4fr)',min:2,f:[['pihak','Pihak / unit','text','Finance, vendor, Disnaker…'],['jenis','Jenis','sel',['Internal','Eksternal']],['tujuan','Tujuan hubungan','text','Verifikasi pembayaran']]},
+ keg:{cols:'minmax(0,2fr) minmax(0,1fr) 90px 130px 100px',min:4,calc:1,f:[['kg','Uraian kegiatan','text','Membuat purchase order'],['sat','Satuan hasil','text','Dokumen'],['frek','Frekuensi','number','5'],['per','Periode','sel',Object.keys(PER)],['mnt','Menit','number','20']]}
+};
+const KOMP=['Integritas','Orientasi pelanggan','Kerja sama','Ketelitian','Inisiatif','Pemecahan masalah','Komunikasi','Negosiasi','Kepemimpinan','Perencanaan & organisasi','Manajemen konflik','Pengambilan keputusan','Orientasi hasil','Adaptasi perubahan'];
+const FAC=[
+ {k:'f1',t:'Pengetahuan & keahlian',w:25,l:['Prosedur kerja sederhana, dipelajari dalam beberapa hari; SMP/SMA.','Keterampilan teknis/administratif dasar; SMA/SMK dan pelatihan singkat.','Penguasaan teknis satu bidang; D3 atau pengalaman 2–3 tahun.','Keahlian profesional satu bidang; S1 dan pengalaman 3–5 tahun.','Keahlian mendalam di beberapa bidang terkait; pengalaman 5–10 tahun.','Penguasaan strategis multi-disiplin; pengalaman > 10 tahun, menjadi rujukan organisasi.']},
+ {k:'f2',t:'Kompleksitas & pemecahan masalah',w:15,l:['Tugas berulang dengan instruksi jelas.','Memilih dari beberapa prosedur baku.','Menganalisis masalah dengan pedoman umum; perlu penilaian sendiri.','Masalah beragam; perlu analisis dan solusi baru dalam koridor kebijakan.','Masalah strategis tanpa preseden; merumuskan konsep dan kebijakan.']},
+ {k:'f3',t:'Kewenangan keputusan',w:15,l:['Keputusan diambil atasan; mengikuti arahan rinci.','Mengatur urutan kerja sendiri; hasil diperiksa atasan.','Memutuskan hal operasional di unit; dilaporkan berkala.','Memutuskan program, prioritas, dan anggaran departemen.','Menetapkan arah dan kebijakan lintas fungsi atau perusahaan.']},
+ {k:'f4',t:'Ruang lingkup & dampak',w:15,l:['Dampak terbatas pada pekerjaan sendiri.','Dampak pada tim atau seksi.','Dampak pada satu departemen atau cabang.','Dampak pada beberapa departemen atau nilai keuangan signifikan.','Dampak pada kinerja perusahaan secara keseluruhan.']},
+ {k:'f5',t:'Pengelolaan SDM',w:10,l:['Tidak membawahi orang.','Mengarahkan 1–3 orang atau koordinator tugas.','Membawahi langsung 4–10 orang.','Membawahi beberapa tim (11–50 orang).','Membawahi beberapa departemen (> 50 orang).']},
+ {k:'f6',t:'Hubungan kerja & komunikasi',w:10,l:['Bertukar informasi rutin di dalam unit.','Menjelaskan informasi kepada unit lain atau pelanggan.','Meyakinkan dan berkoordinasi lintas unit atau dengan mitra eksternal.','Bernegosiasi dengan pihak eksternal (vendor, instansi).','Mewakili perusahaan dalam negosiasi strategis.']},
+ {k:'f7',t:'Kondisi & risiko kerja',w:10,l:['Ruang kantor, risiko minimal.','Sesekali di lapangan atau gudang; risiko ringan.','Rutin di area produksi atau lapangan; wajib APD.','Lingkungan berat atau berbahaya (panas, ketinggian, mesin berat).']}
+];
+const GRADES=[[260,'Pelaksana'],[340,'Pelaksana'],[420,'Staf'],[500,'Staf'],[580,'Supervisor / Spesialis'],[660,'Supervisor / Spesialis'],[740,'Manajer'],[820,'Manajer'],[900,'Senior Manajer'],[1000,'Direksi / Kepala Divisi']];
+const pts=(f,lv)=>Math.round(f.w*10*lv/f.l.length);
+
+/* ---------- build ---------- */
+$('#komp').innerHTML=KOMP.map(k=>`<label><input type="checkbox" name="komp" value="${esc(k)}">${esc(k)}</label>`).join('');
+$('#facs').innerHTML=FAC.map((f,i)=>`<div class="fac"><h3>${i+1}. ${f.t} <span class="w">· bobot ${f.w}%</span></h3><div class="lv">${f.l.map((d,j)=>`<label><input type="radio" name="${f.k}" value="${j+1}"><span><b>Tingkat ${j+1}.</b> ${d}</span><span class="pt">${pts(f,j+1)} poin</span></label>`).join('')}</div></div>`).join('');
+let lo=0;$('#ej-gt').innerHTML=GRADES.map(([hi,n],i)=>{const r=`<tr><td>G${i+1}</td><td class="r">${lo}–${hi}</td><td>${n}</td></tr>`;lo=hi+1;return r}).join('');
+
+function addRow(key,val={}){
+ const R=REP[key],box=$(`[data-rep="${key}"]`),row=document.createElement('div');
+ row.className='row';row.style.setProperty('--cols',R.cols);
+ row.innerHTML=R.f.map(([k,lab,t,ph])=>`<label>${lab}${t==='textarea'?`<textarea data-k="${k}" rows="2" placeholder="${esc(ph)}"></textarea>`:t==='sel'?`<select data-k="${k}">${ph.map(o=>`<option>${o}</option>`).join('')}</select>`:`<input data-k="${k}" type="${t}" ${t==='number'?'min="0" step="any" inputmode="decimal"':''} placeholder="${esc(ph)}">`}</label>`).join('')+`<button type="button" class="del" aria-label="Hapus baris">✕</button>`+(R.calc?`<div class="calc">Volume/tahun <b class="vol">0</b> · beban <b class="jm">0</b> jam</div>`:'');
+ for(const el of $$('[data-k]',row))if(val[el.dataset.k]!=null)el.value=val[el.dataset.k];
+ box.append(row);
+}
+function fillRep(key,arr){const box=$(`[data-rep="${key}"]`);box.innerHTML='';const a=arr&&arr.length?arr:[];a.forEach(v=>addRow(key,v));for(let i=a.length;i<REP[key].min;i++)addRow(key)}
+Object.keys(REP).forEach(k=>fillRep(k));
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-add]');if(a){addRow(a.dataset.add);changed(a.form);return}
+ const d=e.target.closest('.del');if(d){const f=d.closest('form');d.closest('.row').remove();changed(f)}
+});
+
+/* ---------- serialize ---------- */
+function ser(f){
+ const o={};
+ for(const el of f.elements){if(!el.name)continue;
+  if(el.type==='radio'){if(el.checked)o[el.name]=el.value}
+  else if(el.type==='checkbox'){(o[el.name]??=[]);if(el.checked)o[el.name].push(el.value)}
+  else o[el.name]=el.value.trim()}
+ for(const r of $$('[data-rep]',f))o[r.dataset.rep]=$$('.row',r).map(row=>Object.fromEntries($$('[data-k]',row).map(i=>[i.dataset.k,i.value.trim()]))).filter(x=>Object.values(x)[0]);
+ return o;
+}
+function fill(f,o){if(!o)return;
+ for(const el of f.elements){if(!el.name||!(el.name in o))continue;const v=o[el.name];
+  if(el.type==='radio')el.checked=String(v)===el.value;else if(el.type==='checkbox')el.checked=Array.isArray(v)&&v.includes(el.value);else el.value=v??''}
+ for(const r of $$('[data-rep]',f))if(Array.isArray(o[r.dataset.rep]))fillRep(r.dataset.rep,o[r.dataset.rep]);
+}
+
+/* ---------- calculations ---------- */
+function calcEJ(){
+ const o=ser($('#f-ej'));let tot=0,done=0;
+ $('#ej-bars').innerHTML=FAC.map(f=>{const lv=+o[f.k]||0,p=lv?pts(f,lv):0,mx=f.w*10;tot+=p;if(lv)done++;return`<div class="bar"><span>${f.t}</span><span>${p}</span><i><b style="width:${p/mx*100}%"></b></i></div>`}).join('');
+ $('#ej-total').textContent=tot.toLocaleString('id-ID');
+ let g=0;if(done===FAC.length){g=GRADES.findIndex(([hi])=>tot<=hi)+1}
+ const tg=$('#ej-grade');tg.textContent=g?`Grade ${g} · ${GRADES[g-1][1]}`:`${done}/${FAC.length} faktor terisi`;tg.classList.toggle('warn',!g);
+ return{total:tot,grade:g||null};
+}
+function calcABK(){
+ const o=ser($('#f-abk')),n=k=>Math.max(0,parseFloat(String(o[k]).replace(',','.'))||0);
+ const hke=Math.max(0,52*n('hkm')-n('libur')-n('cuti')),jph=Math.max(0,n('jam')-n('istirahat')),wke=hke*jph*(1-Math.min(n('longgar'),90)/100);
+ const wk=n('hkm')||5;let beban=0;
+ for(const row of $$('[data-rep="keg"] .row')){
+  const g=k=>row.querySelector(`[data-k="${k}"]`).value,p=PER[g('per')],m=p==='d'?hke:p==='w'?hke/wk:p;
+  const vol=(parseFloat(String(g('frek')).replace(',','.'))||0)*m,jm=vol*(parseFloat(String(g('mnt')).replace(',','.'))||0)/60;
+  beban+=jm;row.querySelector('.vol').textContent=fmt(vol,0);row.querySelector('.jm').textContent=fmt(jm,1);
+ }
+ const ex=n('existing'),fte=wke?beban/wke:0,idx=ex&&wke?beban/(ex*wke):null,need=Math.round(fte);
+ $('#abk-fte').textContent=fmt(fte);$('#abk-beban').textContent=fmt(beban,1)+' jam';$('#abk-wke').textContent=fmt(wke,0)+' jam/th';$('#abk-hke').textContent=fmt(hke,0)+' hari';$('#abk-ex').textContent=fmt(ex,0);
+ $('#abk-idx').textContent=idx==null?'–':fmt(idx);
+ const gap=need-ex;$('#abk-gap').textContent=beban?(gap>0?`kurang ${gap} orang`:gap<0?`lebih ${-gap} orang`:'sesuai'):'–';
+ const cat=idx==null||!beban?'Isi kegiatan':idx>1?'Kelebihan beban':idx>=.9?'Optimal':idx>=.7?'Cukup':idx>=.5?'Kurang':'Sangat kurang';
+ const tg=$('#abk-cat');tg.textContent=cat;tg.classList.toggle('warn',!(idx>=.7&&idx<=1));
+ return{beban:+beban.toFixed(2),wke:+wke.toFixed(1),fte:+fte.toFixed(2),indeks:idx==null?null:+idx.toFixed(2),kebutuhan:need};
+}
+
+/* ---------- draft autosave ---------- */
+const FORMS={aj:'#f-aj',ej:'#f-ej',abk:'#f-abk'};let tm={};
+function changed(f){if(!f)return;const k=f.id.slice(2);if(k==='ej')calcEJ();if(k==='abk')calcABK();clearTimeout(tm[k]);tm[k]=setTimeout(()=>{store.set('kq-draft-'+k,ser(f));say('Draf tersimpan di perangkat ini.')},600)}
+for(const k in FORMS){const f=$(FORMS[k]);f.addEventListener('input',()=>changed(f));f.addEventListener('change',()=>changed(f));fill(f,store.get('kq-draft-'+k))}
+$('#komp').addEventListener('change',e=>{const c=$$('#komp input:checked');if(c.length>5){e.target.checked=false;say('Maksimal 5 kompetensi.')}});
+calcEJ();calcABK();
+
+/* ---------- routing ---------- */
+const VIEWS={'analisa-jabatan':'aj','evaluasi-jabatan':'ej','beban-kerja':'abk',};
+function route(){const v=VIEWS[location.hash.slice(1)]||'aj';$$('main section').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$$('nav.tabs a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
+addEventListener('hashchange',()=>{route();scrollTo({top:0})});route();
+
+/* ---------- copy ---------- */
+async function copy(t,msg){try{await navigator.clipboard.writeText(t);say(msg)}catch(e){say('Gagal menyalin; browser menolak akses clipboard.')}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;const k=b.dataset.copy;copy(JSON.stringify(ser($(FORMS[k])),null,2),'Jawaban disalin. Tempel ke email/chat untuk tim HR jika pengiriman online tidak tersedia.')});
+
+/* ---------- kirim ke Google Sheets ---------- */
+/* Tempel URL Web App Apps Script di bawah ini (berakhiran /exec) */
+const SHEET_URL='';
+const lastSent=store.get('kq-sent')||{};for(const k in lastSent)markSent(k,lastSent[k]);
+if(!SHEET_URL)say('Mode uji: alamat Google Sheet belum dipasang. Jawaban tersimpan di perangkat dan bisa disalin atau diunduh.');
+function markSent(k,ts){const o=$('#ok-'+k);if(!o)return;o.textContent='✓';o.title=ts?'Terkirim '+new Date(ts).toLocaleString('id-ID'):'Terkirim'}
+function download(k,data){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download=`${k}-${(data.nama||'jawaban').replace(/[^\w-]+/g,'_')}.json`;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+let busy=false;
+async function submit(k){
+ const f=$(FORMS[k]),data=ser(f);
+ if(!data.nama||!data.jabatan){say('Isi minimal nama dan nama jabatan sebelum mengirim.');(f.elements.nama.value?f.elements.jabatan:f.elements.nama).focus();return}
+ if(k==='ej'){const r=calcEJ();if(!r.grade){say('Pilih tingkat untuk semua 7 faktor sebelum mengirim.');return}Object.assign(data,r)}
+ if(k==='abk'){const r=calcABK();if(!r.beban){say('Isi minimal satu kegiatan dengan frekuensi dan menit.');return}data.hasil=r}
+ data.ts=Date.now();store.set('kq-draft-'+k,data);
+ if(!SHEET_URL){download(k,data);say('Alamat Google Sheet belum dipasang, jadi jawaban diunduh sebagai file. Kirim file itu ke tim HR.');return}
+ if(busy)return;busy=true;const btn=f.querySelector('button[type=submit]');btn.disabled=true;say('Mengirim…');
+ try{
+  await fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({bagian:k,data})});
+  markSent(k,data.ts);lastSent[k]=data.ts;store.set('kq-sent',lastSent);
+  say('Terkirim ✓ '+new Date(data.ts).toLocaleString('id-ID')+'. Jika ada perubahan, kirim ulang; HR memakai kiriman terakhir.');
+ }catch(e){say('Gagal mengirim (cek koneksi). Jawaban tetap tersimpan di perangkat; coba lagi atau klik "Salin jawaban".')}
+ finally{busy=false;btn.disabled=false}
+}
+for(const k in FORMS)$(FORMS[k]).addEventListener('submit',e=>{e.preventDefault();submit(k)});
+}
+</script>
+</body>
+</html>
